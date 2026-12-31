@@ -1,0 +1,12 @@
+const a = new Date('2026-12-31 10:00');
+const b = new Date('2022-6-01');
+const c = Date.parse('2026-12-31T10:00:00+0530');
+const d = new Date('2026-12-31T10:00:00+05');
+const e = new Date('12/31/2026');
+const f = new Date('Jul 18, 2018');
+const g = new Date('18-07-2018 12:00');
+const h = new Date('Fri, 06 Sep 2019 18:45:29 +0000 (UTC)');
+const i = new Date('2026-02-30');
+const j = new Date('tomorrow');
+const k = new Date('2026-12-31 10:00:00 +0530');
+const l = new Date('Fri, 06 Sep 2019 18:45:29 GMT');

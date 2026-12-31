@@ -1,0 +1,46 @@
+broken.jsx:2  "2026-1-5"  RISKY: month or day not zero padded
+  may fail on: any engine | fix: "2026-01-05"
+  src: MDN-format
+dynamic.ts:1  `${y}-${m}-${d}`  dynamic, check by hand (template literal with variables)
+dynamic.ts:2  '2026-12-31'  dynamic, check by hand (string is joined with something else)
+risky.js:1  "2026-12-31 10:00"  RISKY: space instead of T
+  may fail on: any engine | fix: "2026-12-31T10:00"
+  src: MDN-format
+risky.js:2  "2022-6-01"  RISKY: month or day not zero padded
+  may fail on: any engine | fix: "2022-06-01"
+  src: MDN-format
+risky.js:3  "2026-12-31T10:00:00+0530"  RISKY: offset without colon
+  may fail on: any engine | fix: "2026-12-31T10:00:00+05:30"
+  src: MDN-format
+risky.js:4  "2026-12-31T10:00:00+05"  RISKY: offset has hours only
+  may fail on: any engine | fix: "2026-12-31T10:00:00+05:00"
+  src: MDN-format
+risky.js:5  "12/31/2026"  RISKY: slashes are not in the spec format
+  may fail on: any engine | fix: "2026-12-31"
+  src: MDN-format
+risky.js:6  "Jul 18, 2018"  RISKY: month name format (Mon D, YYYY) is not in the spec format
+  may fail on: any engine | fix: "2018-07-18"
+  reported on: Hermes (RN-26187, opening post)
+  src: RN-26187
+risky.js:7  "18-07-2018 12:00"  RISKY: day-month-year with dashes is not in the spec format
+  may fail on: any engine | fix: "2018-07-18T12:00"
+  reported on: Hermes (RN-26187, opening post)
+  src: RN-26187
+risky.js:8  "Fri, 06 Sep 2019 18:45:29 +0000 (UTC)"  RISKY: text in parentheses after the offset
+  may fail on: any engine | fix: "Fri, 06 Sep 2019 18:45:29 +0000"
+  reported on: Hermes (RN-26187, comment of 8 Sep 2019 about "Fri, 06 Sep 2019 18:45:29 +0000 (UTC)")
+  src: RN-26187
+risky.js:9  "2026-02-30"  RISKY: day 30 does not exist in 2026-02 (engines disagree: MDN lists 2014-02-30 as parsed differently)
+  may fail on: any engine | fix: none to suggest
+  src: MDN-format
+risky.js:10  "tomorrow"  RISKY: not the spec format, each engine decides
+  may fail on: any engine | fix: "write YYYY-MM-DDTHH:mm:ss+HH:mm or ...Z"
+  src: MDN-format
+risky.js:11  "2026-12-31 10:00:00 +0530"  RISKY: space instead of T; space before the offset; offset without colon
+  may fail on: any engine | fix: "2026-12-31T10:00:00+05:30"
+  src: MDN-format
+risky.js:12  "Fri, 06 Sep 2019 18:45:29 GMT"  COMMON
+  note: not the spec format, but MDN says all major engines accept it
+  src: MDN-rfc2822
+skipped binary.js (binary)
+files: 5  safe: 6  common: 1  risky: 12  dynamic: 2  skipped: 1
